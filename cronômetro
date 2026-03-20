@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+   
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cronômetro</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0;border-right: 10px ; border-left: 10px;}
+        .container { text-align: center; background: rgb(2, 119, 0); padding: 20px; border-radius: 10px; box-shadow: 600px color(rgb green ); border-color: aqua; }
+        .tempo { font-size: 4ric; margin: 30px 0; }
+        button { padding: 10px 20px; font-size: 1em; cursor: pointer; margin: 0 5px; }
+        .tempo{color: rgb(0, 255, 21);}
+        body { margin: 0; overflow: hidden; background-color: rgb(0, 0, 0); }
+        .container {
+
+  box-shadow: 0px 0px 15px 5px #39FF14;
+  
+
+
+  background-color: white;
+  border-radius: 8px;
+  margin: 50px;
+}
+.background-numbers {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    color: rgba(0, 255, 0, 0.7); 
+    font-family: monospace;
+    font-size: 20px;
+    pointer-events: none; 
+    z-index: -1;
+}
+.number {
+    position: absolute;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+button {
+
+  font-family: sans-serif;
+ 
+  
+  text-shadow: 
+    0 0 5px #ffffff,
+    0 0 10px #fff,
+    0 0 20px rgb(43, 255, 0), 
+    0 0 40px rgb(26, 255, 0),
+    0 0 80px rgb(15, 238, 7);
+}
+
+button{color: rgb(30, 222, 0);background-color: rgb(255, 255, 255);border: #3cff00; text-shadow: #39FF14;}
+    </style>
+    <div class="background-numbers" id="bg"></div>
+
+</head>
+<body>
+    <div class="container">
+        <div class="tempo">
+            <span id="minutos">00</span>:<span id="segundos">00</span>:<span id="milisegundos">00</span>
+        </div>
+        <button onclick="iniciar()"; id="oi">Iniciar</button>
+        <button onclick="parar()">Pausar</button>
+        <button onclick="resetar()"; id="oia">Resetar </button>
+    </div>
+    <script>
+        let min = 0, seg = 0, mili = 0, intervalo;
+        let rodando = false;
+
+        function iniciar() {
+            if (!rodando) {
+                intervalo = setInterval(cronometro, 10);
+                rodando = true;
+            }
+        }
+        function parar() {
+            clearInterval(intervalo);
+            rodando = false;
+        }
+        function resetar() {
+            parar();
+            min = 0; seg = 0; mili = 0;
+            document.getElementById('minutos').innerText = "00";
+            document.getElementById('segundos').innerText = "00";
+            document.getElementById('milisegundos').innerText = "00";
+        }
+        function cronometro() {
+            mili++;
+            if (mili === 100) { mili = 0; seg++; }
+            if (seg === 60) { seg = 0; min++; }
+            document.getElementById('milisegundos').innerText = String(mili).padStart(2, '0');
+            document.getElementById('segundos').innerText = String(seg).padStart(2, '0');
+            document.getElementById('minutos').innerText = String(min).padStart(2, '0');
+        }
+        function createNumbers() {
+    const bg = document.getElementById('bg');
+    for (let i = 0; i < 400; i++) { 
+        const span = document.createElement('span');
+        span.classList.add('number');
+        span.innerText = Math.floor(Math.random() * 2); // Número de 0-9
+        
+        // Posição e animação aleatórias
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.top = Math.random() * 100 + 'vh';
+        span.style.animationDuration = Math.random() * 5 + 3 + 's';
+        span.style.opacity = Math.random();
+        
+        bg.appendChild(span);
+    }
+    // Seleciona o botão pelo ID
+        const botao = document.getElementById('oi');
+
+        // Adiciona um "ouvinte" de evento de clique
+        botao.addEventListener('click', function() {
+            // Altera o título da página
+            document.title = 'Contando';
+        });
+         // Seleciona o botão pelo ID
+        const botaos = document.getElementById('oia');
+
+        // Adiciona um "ouvinte" de evento de clique
+        botaos.addEventListener('click', function() {
+            // Altera o título da página
+            document.title = 'Cronômetro';
+        });
+        
+}
+createNumbers();
+
+    </script>
+    
+</body>
+</html>
